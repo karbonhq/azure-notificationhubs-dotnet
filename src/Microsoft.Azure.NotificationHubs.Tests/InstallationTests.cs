@@ -172,7 +172,7 @@ namespace Microsoft.Azure.NotificationHubs.Tests
             };
 
             var installation = new BrowserInstallation(InstallationId, browserPushSubscription);
-            var pushSubscription = JsonSerializer.Deserialize<BrowserPushSubscription>(installation.PushChannel);
+            var pushSubscription = JsonSerializer.Deserialize<BrowserPushSubscription>(installation.PushChannel.ToString());
 
             Assert.NotNull(pushSubscription);
             Assert.Equal(browserPushSubscription.Endpoint, pushSubscription.Endpoint);
