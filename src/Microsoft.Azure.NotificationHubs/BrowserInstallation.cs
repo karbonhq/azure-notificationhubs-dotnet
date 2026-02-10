@@ -5,7 +5,8 @@
 //------------------------------------------------------------
 
 using System;
-using System.Text.Json;
+using Newtonsoft.Json.Linq;
+using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace Microsoft.Azure.NotificationHubs
 {
@@ -46,7 +47,7 @@ namespace Microsoft.Azure.NotificationHubs
                 throw new ArgumentNullException(nameof(browserPushSubscription.Auth));
             }
 
-            PushChannel = JsonSerializer.Serialize(browserPushSubscription);
+            PushChannel = JToken.Parse(JsonSerializer.Serialize(browserPushSubscription));
         }
     }
 }
